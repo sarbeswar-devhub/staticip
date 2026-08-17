@@ -12,9 +12,23 @@ A production-structured, lightweight, and hardened FastAPI proxy service built f
 
 ---
 
-## Features
+## Authentication & Proxy URL Format
 
-- **Strict Authentication**: Enforces Bearer token (`Authorization: Bearer <KEY>`) and `X-API-Key` headers using constant-time digest comparison.
+The proxy supports standard proxy connection strings in your trading bots or client libraries:
+
+```python
+proxy_str = f"http://{static_ip.username}:{static_ip.password}@{static_ip.ip_address}:{port}"
+```
+
+### Supported Authentication Methods:
+1. **Basic Auth / Proxy-Authorization**:
+   - `http://username:password@host:port`
+   - Header: `Authorization: Basic <base64(username:password)>`
+   - Header: `Proxy-Authorization: Basic <base64(username:password)>`
+2. **Bearer Token**:
+   - Header: `Authorization: Bearer <PROXY_API_KEY>`
+3. **API Key Header**:
+   - Header: `X-API-Key: <PROXY_API_KEY>`
 - **SSRF & DNS Rebinding Protection**:
   - Validates URL scheme (`http` / `https` only).
   - Resolves destination hostname to IPv4/IPv6 addresses via `getaddrinfo`.

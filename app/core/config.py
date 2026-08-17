@@ -16,6 +16,14 @@ class Settings(BaseSettings):
         default="change-this-secret",
         description="Secret API key required to access the proxy API",
     )
+    PROXY_USERNAME: str = Field(
+        default="proxyuser",
+        description="Username for HTTP Basic / Proxy-Authorization authentication",
+    )
+    PROXY_PASSWORD: str = Field(
+        default="proxypass123",
+        description="Password for HTTP Basic / Proxy-Authorization authentication",
+    )
 
     ALLOWED_DOMAINS: str = Field(
         default="api.ipify.org,httpbin.org",
