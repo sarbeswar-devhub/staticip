@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: fastapi-testing-proxy
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: FastAPI Testing Proxy
+      - key: APP_ENV
+        value: production
+      - key: PROXY_API_KEY
+        generateValue: true
+      - key: ALLOWED_DOMAINS
+        value: api.ipify.org,httpbin.org
+      - key: ALLOW_SUBDOMAINS
+        value: "false"
+      - key: ALLOWED_METHODS
+        value: GET,HEAD
+      - key: REQUEST_TIMEOUT
+        value: "30"
+      - key: MAX_RESPONSE_SIZE
+        value: "5242880"
+      - key: MAX_URL_LENGTH
+        value: "2048"
+      - key: MAX_CONCURRENT_REQUESTS
+        value: "5"
+      - key: RATE_LIMIT
+        value: 30/minute
+      - key: LOG_LEVEL
+        value: INFO
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: PROXY_USER_AGENT
+        value: FastAPI-Test-Proxy/1.0

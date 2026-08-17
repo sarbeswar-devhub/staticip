@@ -1,0 +1,31 @@
+services:
+  proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fastapi-testing-proxy
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_NAME=FastAPI Testing Proxy
+      - APP_ENV=production
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8000
+      - PROXY_API_KEY=change-this-secret
+      - ALLOWED_DOMAINS=api.ipify.org,httpbin.org
+      - ALLOW_SUBDOMAINS=false
+      - ALLOWED_METHODS=GET,HEAD
+      - REQUEST_TIMEOUT=30
+      - MAX_RESPONSE_SIZE=5242880
+      - MAX_URL_LENGTH=2048
+      - MAX_CONCURRENT_REQUESTS=5
+      - RATE_LIMIT=30/minute
+      - LOG_LEVEL=INFO
+      - CORS_ORIGINS=*
+      - PROXY_USER_AGENT=FastAPI-Test-Proxy/1.0
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
